@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NABATEN | Admin Portal</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --card: rgba(16, 17, 22, 0.92);
+      --text: #f5f7fa;
+      --muted: #b4bccb;
+      --accent: #53fc18;
+      --accent-text: #061103;
+      --border: rgba(255, 255, 255, 0.12);
+      --error: #ff3b30;
+      --success: #2bb800;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    #loginModal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .login-header { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .login-header h1 { font-size: 1.6rem; font-weight: 800; }
+    .login-header p { color: var(--muted); font-size: 0.9rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .error-msg { color: var(--error); font-size: 0.85rem; display: none; text-align: center; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #adminDashboard {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    #adminDashboard.active { display: flex; }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .control-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .control-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-card h3 { font-size: 1.15rem; color: var(--accent); }
+
+    .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .input-row input {
+      flex: 1 1 140px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .links-list { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .link-actions { display: flex; gap: 10px; align-items: center; }
+    .link-edit { color: var(--accent); cursor: pointer; font-weight: 700; background: none; border: 0; }
+    .link-delete { color: var(--error); cursor: pointer; font-weight: 700; background: none; border: 0; }
+
+    .save-feedback { color: var(--success); font-size: 0.9rem; font-weight: 700; display: none; }
+  </style>
+</head>
+<body>
+
+  <div id="loginModal">
+    <div class="login-header">
+      <h1 data-i18n="loginTitle">لوحة تحكم الأدمن</h1>
+      <p data-i18n="loginSubtitle">سجل الدخول باستخدام بيانات الإدارة</p>
+    </div>
+
+    <form id="adminForm" style="display: flex; flex-direction: column; gap: 18px;">
+      <div class="form-group">
+        <label for="username" data-i18n="userLabel">اسم المستخدم</label>
+        <input type="text" id="username" required autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="password" data-i18n="passLabel">كلمة المرور</label>
+        <input type="password" id="password" required autocomplete="off" />
+      </div>
+
+      <div class="error-msg" id="errorMsg" data-i18n="errorMsg">بيانات الدخول غير صحيحة</div>
+      <button type="submit" class="submit-btn" data-i18n="loginBtn">دخول</button>
+    </form>
+  </div>
+
+  <div id="adminDashboard">
+    <div class="dashboard-header">
+      <div>
+        <h2 data-i18n="dashTitle">لوحة التحكم الرئيسية</h2>
+        <p style="color: var(--muted); font-size: 0.88rem;" data-i18n="dashSub">إدارة المحتوى، الروابط، وإعدادات المنصة</p>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <button type="button" id="langToggleBtn" class="nav-btn">🌐 <span id="langText">English</span></button>
+        <a href="index.html" class="nav-btn" data-i18n="publicLink">← عرض المنصة</a>
+        <button type="button" class="nav-btn" id="logoutBtn" style="color: var(--error); border-color: var(--error);" data-i18n="logoutBtn">تسجيل الخروج</button>
+      </div>
+    </div>
+
+    <div class="control-cards-grid">
+      <div class="control-card">
+        <h3 data-i18n="linksCardTitle">إدارة الروابط</h3>
+
+        <div class="input-row">
+          <input type="text" id="newLinkName" placeholder="الاسم (مثال: Discord)" />
+          <input type="url" id="newLinkUrl" placeholder="https://..." />
+          <button type="button" class="add-btn" id="addLinkBtn" data-i18n="addBtn">إضافة</button>
+        </div>
+
+        <div class="links-list" id="linksList"></div>
+
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="submit-btn" id="saveLinksBtn" style="flex: 1;" data-i18n="saveBtn">حفظ التغييرات</button>
+          <span class="save-feedback" id="saveLinksFeedback" data-i18n="savedSuccess">✓ تم الحفظ</span>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <h3 data-i18n="platformCardTitle">إعدادات المنصة</h3>
+
+        <div class="form-group">
+          <label for="streamStatusControl" data-i18n="streamStatus">حالة البث المباشر</label>
+          <select id="streamStatusControl">
+            <option value="auto">Auto (Kick API)</option>
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="featuredGameInput" data-i18n="featuredGame">اللعبة المثبتة الرئيسية</label>
+          <input type="text" id="featuredGameInput" placeholder="Rob Run" />
+        </div>
+
+        <div class="form-group">
+          <label for="adTitleInput" data-i18n="adTitleLabel">نص إعلان المنصة</label>
+          <input type="text" id="adTitleInput" />
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="submit-btn" id="savePlatformBtn" style="flex: 1;" data-i18n="saveBtn">حفظ التغييرات</button>
+          <span class="save-feedback" id="savePlatformFeedback" data-i18n="savedSuccess">✓ تم الحفظ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VALID_ADMINS = [
+      { user: "NABATEN", pass: "NABATEN2026" },
+      { user: "ALI", pass: "ALI2009ALI" }
+    ];
+
+    const AUTH_KEY = "nabaten_admin_auth";
+    const LINKS_KEY = "nabaten_custom_links";
+    const PLATFORM_KEY = "nabaten_platform_settings";
+    const LANG_KEY = "nabaten_lang";
+
+    let customLinks = JSON.parse(localStorage.getItem(LINKS_KEY) || "null") || [
+      { id: 1, name: "Kick", url: "https://kick.com/nabaten" },
+      { id: 2, name: "Instagram", url: "https://www.instagram.com/naba.ten" }
+    ];
+
+    let platformSettings = JSON.parse(localStorage.getItem(PLATFORM_KEY) || "null") || {
+      streamStatus: "auto",
+      featuredGame: "Rob Run",
+      adTitle: ""
+    };
+
+    const I18N = {
+      ar: {
+        loginTitle: "لوحة تحكم الأدمن",
+        loginSubtitle: "سجل الدخول باستخدام بيانات الإدارة",
+        userLabel: "اسم المستخدم",
+        passLabel: "كلمة المرور",
+        errorMsg: "بيانات الدخول غير صحيحة",
+        loginBtn: "دخول",
+        dashTitle: "لوحة التحكم الرئيسية",
+        dashSub: "إدارة المحتوى، الروابط، وإعدادات المنصة",
+        publicLink: "← عرض المنصة",
+        logoutBtn: "تسجيل الخروج",
+        linksCardTitle: "إدارة الروابط",
+        platformCardTitle: "إعدادات المنصة",
+        addBtn: "إضافة",
+        updateBtn: "تحديث",
+        editBtn: "تعديل",
+        deleteBtn: "حذف",
+        saveBtn: "حفظ التغييرات",
+        savedSuccess: "✓ تم الحفظ",
+        streamStatus: "حالة البث المباشر",
+        featuredGame: "اللعبة المثبتة الرئيسية",
+        adTitleLabel: "نص إعلان المنصة",
+        emptyLinks: "لا توجد روابط مضافة"
+      },
+      en: {
+        loginTitle: "Admin Portal",
+        loginSubtitle: "Sign in with your administrator credentials",
+        userLabel: "Username",
+        passLabel: "Password",
+        errorMsg: "Invalid credentials. Access denied.",
+        loginBtn: "Login",
+        dashTitle: "Admin Dashboard",
+        dashSub: "Manage content, links, and platform settings",
+        publicLink: "← Public Platform",
+        logoutBtn: "Logout",
+        linksCardTitle: "Manage Links",
+        platformCardTitle: "Platform Settings",
+        addBtn: "Add",
+        updateBtn: "Update",
+        editBtn: "Edit",
+        deleteBtn: "Delete",
+        saveBtn: "Save Changes",
+        savedSuccess: "✓ Saved",
+        streamStatus: "Live Stream Status",
+        featuredGame: "Featured Game",
+        adTitleLabel: "Platform Ad Text",
+        emptyLinks: "No custom links added"
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
+    let editingId = null;
+
+    const loginModal = document.getElementById("loginModal");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const adminForm = document.getElementById("adminForm");
+    const errorMsg = document.getElementById("errorMsg");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const langText = document.getElementById("langText");
+
+    const linksList = document.getElementById("linksList");
+    const newLinkName = document.getElementById("newLinkName");
+    const newLinkUrl = document.getElementById("newLinkUrl");
+    const addLinkBtn = document.getElementById("addLinkBtn");
+    const saveLinksBtn = document.getElementById("saveLinksBtn");
+    const saveLinksFeedback = document.getElementById("saveLinksFeedback");
+
+    const streamStatusControl = document.getElementById("streamStatusControl");
+    const featuredGameInput = document.getElementById("featuredGameInput");
+    const adTitleInput = document.getElementById("adTitleInput");
+    const savePlatformBtn = document.getElementById("savePlatformBtn");
+    const savePlatformFeedback = document.getElementById("savePlatformFeedback");
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || key;
+    }
+
+    function applyLang() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
+      langText.textContent = currentLang === "ar" ? "English" : "العربية";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+      addLinkBtn.textContent = editingId !== null ? t("updateBtn") : t("addBtn");
+      renderLinks();
+    }
+
+    function showFeedback(el) {
+      el.style.display = "inline";
+      setTimeout(() => { el.style.display = "none"; }, 2000);
+    }
+
+    function renderLinks() {
+      if (!customLinks.length) {
+        linksList.innerHTML = `<p style="color: var(--muted); text-align: center;">${t("emptyLinks")}</p>`;
+        return;
+      }
+      linksList.innerHTML = customLinks.map((link) => `
+        <div class="link-item">
+          <div style="overflow:hidden; text-overflow:ellipsis;">
+            <strong>${link.name}</strong>
+            <div style="color:var(--muted); font-size:0.8rem;">${link.url}</div>
+          </div>
+          <div class="link-actions">
+            <button type="button" class="link-edit" onclick="editLink(${link.id})">${t("editBtn")}</button>
+            <button type="button" class="link-delete" onclick="deleteLink(${link.id})">${t("deleteBtn")}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.editLink = function(id) {
+      const target = customLinks.find((l) => l.id === id);
+      if (!target) return;
+      editingId = id;
+      newLinkName.value = target.name;
+      newLinkUrl.value = target.url;
+      addLinkBtn.textContent = t("updateBtn");
+    };
+
+    window.deleteLink = function(id) {
+      customLinks = customLinks.filter((l) => l.id !== id);
+      if (editingId === id) {
+        editingId = null;
+        newLinkName.value = "";
+        newLinkUrl.value = "";
+        addLinkBtn.textContent = t("addBtn");
+      }
+      renderLinks();
+    };
+
+    addLinkBtn.addEventListener("click", () => {
+      const name = newLinkName.value.trim();
+      const url = newLinkUrl.value.trim();
+      if (!name || !url) return;
+
+      if (editingId !== null) {
+        customLinks = customLinks.map((l) => (l.id === editingId ? { ...l, name, url } : l));
+        editingId = null;
+        addLinkBtn.textContent = t("addBtn");
+      } else {
+        customLinks.push({ id: Date.now(), name, url });
+      }
+      newLinkName.value = "";
+      newLinkUrl.value = "";
+      renderLinks();
+    });
+
+    saveLinksBtn.addEventListener("click", () => {
+      localStorage.setItem(LINKS_KEY, JSON.stringify(customLinks));
+      showFeedback(saveLinksFeedback);
+    });
+
+    function loadPlatformSettings() {
+      streamStatusControl.value = platformSettings.streamStatus || "auto";
+      featuredGameInput.value = platformSettings.featuredGame || "Rob Run";
+      adTitleInput.value = platformSettings.adTitle || "";
+    }
+
+    savePlatformBtn.addEventListener("click", () => {
+      platformSettings = {
+        streamStatus: streamStatusControl.value,
+        featuredGame: featuredGameInput.value.trim() || "Rob Run",
+        adTitle: adTitleInput.value.trim()
+      };
+      localStorage.setItem(PLATFORM_KEY, JSON.stringify(platformSettings));
+      showFeedback(savePlatformFeedback);
+    });
+
+    function showDashboard() {
+      loginModal.style.display = "none";
+      adminDashboard.classList.add("active");
+      loadPlatformSettings();
+      applyLang();
+    }
+
+    function hideDashboard() {
+      localStorage.removeItem(AUTH_KEY);
+      adminDashboard.classList.remove("active");
+      loginModal.style.display = "flex";
+      usernameInput.value = "";
+      passwordInput.value = "";
+    }
+
+    adminForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorMsg.style.display = "none";
+      const enteredUser = usernameInput.value.trim();
+      const enteredPass = passwordInput.value.trim();
+      const isValid = VALID_ADMINS.some((a) => a.user === enteredUser && a.pass === enteredPass);
+      if (isValid) {
+        localStorage.setItem(AUTH_KEY, enteredUser);
+        showDashboard();
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+
+    logoutBtn.addEventListener("click", hideDashboard);
+    langToggleBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLang();
+    });
+
+    if (localStorage.getItem(AUTH_KEY)) {
+      showDashboard();
+    } else {
+      applyLang();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NABATEN | الصفحة الرسمية</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --bg-overlay-top: rgba(5, 5, 7, 0.72);
+      --bg-overlay-bottom: rgba(5, 5, 7, 0.88);
+      --intro-overlay-top: rgba(0, 0, 0, 0.78);
+      --intro-overlay-bottom: rgba(0, 0, 0, 0.9);
+      --card: rgba(16, 17, 22, 0.88);
+      --text: #f5f7fa;
+      --muted: #b4bccb;
+      --accent: #53fc18;
+      --accent-text: #061103;
+      --border: rgba(255, 255, 255, 0.12);
+      --thumb-bg: #1a1c24;
+      --chat-bg: #0b0d10;
+      --badge-bg: rgba(5, 5, 7, 0.85);
+      --badge-border: rgba(255, 255, 255, 0.16);
+      --btn-subtle: rgba(255, 255, 255, 0.06);
+      --error: #ff3b30;
+    }
+
+    body.light-theme {
+      --bg: #f3f5f8;
+      --bg-overlay-top: rgba(243, 245, 248, 0.78);
+      --bg-overlay-bottom: rgba(243, 245, 248, 0.92);
+      --intro-overlay-top: rgba(243, 245, 248, 0.82);
+      --intro-overlay-bottom: rgba(243, 245, 248, 0.95);
+      --card: rgba(255, 255, 255, 0.9);
+      --text: #11151c;
+      --muted: #4b5565;
+      --accent: #2bb800;
+      --accent-text: #ffffff;
+      --border: rgba(17, 21, 28, 0.14);
+      --thumb-bg: #e5e9f0;
+      --chat-bg: #ffffff;
+      --badge-bg: rgba(17, 21, 28, 0.84);
+      --badge-border: rgba(255, 255, 255, 0.22);
+      --btn-subtle: rgba(17, 21, 28, 0.06);
+      --error: #d92d20;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        linear-gradient(180deg, var(--bg-overlay-top), var(--bg-overlay-bottom)),
+        url("1797729811871.jpeg") center / cover fixed no-repeat var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, var(--intro-overlay-top), var(--intro-overlay-bottom)),
+        url("1797729811871.jpeg") center / cover no-repeat var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+      z-index: 50;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 28px rgba(83, 252, 24, 0.35);
+      background: var(--thumb-bg);
+    }
+
+    .handle { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.5px; }
+    .bio { color: var(--muted); font-size: 1.05rem; max-width: 480px; line-height: 1.55; text-align: center; }
+    .follow-note { color: var(--accent); font-weight: 600; font-size: 1.1rem; margin-top: 4px; text-align: center; }
+
+    .enter-btn {
+      margin-top: 8px;
+      padding: 13px 34px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(83, 252, 24, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .enter-btn:hover { transform: scale(1.04); }
+
+    .page-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .page-wrapper.hidden { display: none; }
+
+    .top-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+
+    .control-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .login-trigger-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .login-trigger-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .login-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .login-modal-backdrop.active { display: flex; }
+
+    .login-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--btn-subtle);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    html[dir="ltr"] .login-modal-close { left: auto; right: 14px; }
+    .login-modal-close:hover { border-color: var(--accent); }
+
+    .login-modal-header { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+    .login-modal-header h2 { font-size: 1.4rem; font-weight: 800; }
+    .login-modal-header p { color: var(--muted); font-size: 0.88rem; }
+
+    .login-form-group { display: flex; flex-direction: column; gap: 6px; }
+    .login-form-group label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+
+    .login-form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--btn-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .login-form-group input:focus { border-color: var(--accent); }
+    .login-error-msg { color: var(--error); font-size: 0.85rem; font-weight: 600; text-align: center; display: none; }
+
+    .login-submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .login-submit-btn:hover { transform: scale(1.02); }
+
+    .main-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+    .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+    .links { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+
+    .link-card {
+      width: 100%;
+      text-align: inherit;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .link-card:hover { border-color: rgba(83, 252, 24, 0.5); transform: translateY(-2px); }
+    .link-card.empty { opacity: 0.75; pointer-events: none; }
+    .badge { font-size: 0.78rem; color: var(--muted); }
+
+    .stream-section {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stream-title { font-size: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .status-wrapper { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--btn-subtle);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .refresh-btn:hover:not(:disabled) { border-color: rgba(83, 252, 24, 0.55); background: rgba(83, 252, 24, 0.12); }
+    .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .refresh-icon { display: inline-block; transition: transform 0.3s ease; }
+    .refresh-btn.spinning .refresh-icon { animation: spin 0.8s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+    .live-dot.live { background-color: #ff3b30; box-shadow: 0 0 8px #ff3b30; animation: pulse 1.5s infinite; }
+    .live-dot.offline { background-color: #68707c; animation: none; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+    .stream-player { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 12px; background: #000; }
+
+    .clips-section, .vods-section { display: flex; flex-direction: column; gap: 16px; }
+    .clips-grid, .vods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+    .clip-card, .vod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .clip-card:hover, .vod-card:hover { border-color: rgba(83, 252, 24, 0.5); transform: translateY(-2px); }
+
+    .clip-thumb-wrap, .vod-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--thumb-bg);
+    }
+
+    .clip-thumb, .vod-thumb {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--thumb-bg);
+      border-radius: 8px;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .clip-views-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: #f5f7fa;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .clip-title, .vod-title { font-size: 0.92rem; font-weight: 600; line-height: 1.3; }
+    .categories-section { display: flex; flex-direction: column; gap: 16px; }
+    .categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 650px) { .categories-grid { grid-template-columns: 1fr; } }
+
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .category-card:hover { border-color: rgba(83, 252, 24, 0.5); transform: translateY(-2px); }
+
+    .chat-sidebar {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .chat-frame { width: 100%; height: 520px; border: 1px solid var(--border); border-radius: 12px; background: var(--chat-bg); }
+    .chat-open-link { font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .yt-page { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; display: none; flex-direction: column; gap: 24px; }
+    .yt-page.active { display: flex; }
+    .yt-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .yt-channel-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .yt-channel-info { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 240px; }
+    .yt-channel-name { font-size: 1.35rem; font-weight: 800; }
+    .yt-channel-desc { color: var(--muted); line-height: 1.55; margin-top: 6px; max-width: 620px; }
+
+    .yt-enter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .yt-enter-link:hover { transform: scale(1.03); }
+    .yt-videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+    .yt-video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .yt-video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #000; }
+
+    .bottom-ad {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-ad-img {
+      width: 240px;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--thumb-bg);
+      flex-shrink: 0;
+    }
+
+    .bottom-ad-content { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 220px; }
+    .bottom-ad-title { font-size: 1rem; font-weight: 700; line-height: 1.55; color: var(--text); }
+
+    .bottom-ad-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-ad-btn:hover { transform: scale(1.03); }
+  </style>
+</head>
+<body>
+
+  <section id="intro">
+    <img class="avatar" src="1797729778905.jpeg" alt="NABATEN" />
+    <h1>NABATEN</h1>
+    <div class="handle">@NABATEN</div>
+    <p class="bio" data-i18n="bio">ستريمر ألعاب مثل Rob Run و GTA 5 و Roleplay و League of Legends</p>
+    <div class="follow-note" data-i18n="followNote">ما تنساش تعمل فولو يا حبي</div>
+    <button class="enter-btn" id="enterBtn" data-i18n="enterBtn">اضغط للدخول</button>
+  </section>
+
+  <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-modal-card">
+      <button class="login-modal-close" id="loginModalClose" type="button" aria-label="إغلاق">✕</button>
+      <div class="login-modal-header">
+        <h2 id="loginModalTitle" data-i18n="loginTitle">تسجيل الدخول</h2>
+        <p data-i18n="loginSubtitle">أدخل اسم المستخدم وكلمة المرور للانتقال إلى لوحة التحكم</p>
+      </div>
+      <form id="userLoginForm" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="login-form-group">
+          <label for="loginUsername" data-i18n="usernameLabel">اسم المستخدم</label>
+          <input type="text" id="loginUsername" required autocomplete="off" />
+        </div>
+        <div class="login-form-group">
+          <label for="loginPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <input type="password" id="loginPassword" required autocomplete="off" />
+        </div>
+        <div class="login-error-msg" id="loginErrorMsg" data-i18n="loginError">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+        <button type="submit" class="login-submit-btn" data-i18n="loginSubmit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="page-wrapper" id="mainPage">
+    <div class="top-toolbar">
+      <div class="toolbar-group">
+        <button class="control-btn login-trigger-btn" id="loginOpenBtn" type="button" aria-label="تسجيل الدخول">
+          <span id="loginBtnIcon">🔐</span>
+          <span id="loginBtnLabel">تسجيل الدخول</span>
+        </button>
+      </div>
+      <div class="toolbar-group">
+        <button class="control-btn" id="langBtn" type="button" aria-label="تبديل اللغة">
+          <span>🌐</span>
+          <span id="langLabel">English</span>
+        </button>
+        <button class="control-btn" id="themeBtn" type="button" aria-label="تبديل الوضع">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">الوضع النهاري</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <img class="avatar" src="1797729778905.jpeg" alt="NABATEN" />
+      <h1>NABATEN</h1>
+      <div class="handle">@NABATEN</div>
+      <p class="bio" data-i18n="bio">ستريمر ألعاب مثل Rob Run و GTA 5 و Roleplay و League of Legends</p>
+      <div class="follow-note" data-i18n="followNoteHero">❤️ ما تنساش تعمل فولو يا حبي</div>
+    </header>
+
+    <div class="main-layout">
+      <main style="display: flex; flex-direction: column; gap: 28px;">
+        <section class="links" aria-label="الروابط">
+          <a class="link-card" href="https://kick.com/nabaten" target="_blank" rel="noopener">
+            <div><strong>Kick</strong><div class="badge">kick.com/nabaten</div></div>
+            <span>↗</span>
+          </a>
+
+          <button class="link-card" id="youtubeHubBtn" type="button">
+            <div><strong>YouTube</strong><div class="badge" data-i18n="ytHubBadge">دخول إلى صفحة اليوتيوب والفيديوهات</div></div>
+            <span>›</span>
+          </button>
+
+          <a class="link-card" href="https://www.instagram.com/naba.ten?xtok=MWZlbjN4M2h3dmszYg%3D%3D" target="_blank" rel="noopener">
+            <div><strong>Instagram</strong><div class="badge">instagram.com/naba.ten</div></div>
+            <span>↗</span>
+          </a>
+
+          <a class="link-card empty" href="#" data-platform="tiktok" aria-disabled="true">
+            <div><strong>TikTok</strong><div class="badge" data-i18n="soon">قريباً</div></div>
+            <span>—</span>
+          </a>
+
+          <a class="link-card empty" href="#" data-platform="discord" aria-disabled="true">
+            <div><strong>Discord</strong><div class="badge" data-i18n="soon">قريباً</div></div>
+            <span>—</span>
+          </a>
+        </section>
+
+        <section class="stream-section" aria-label="البث المباشر">
+          <div class="stream-title">
+            <span><strong data-i18n="liveTitle">البث المباشر على Kick</strong></span>
+            <div class="status-wrapper">
+              <span class="live-dot offline" id="liveDot"></span>
+              <span id="streamStatus" data-i18n="checking">جاري التحقق...</span>
+              <button class="refresh-btn" id="refreshBtn" type="button" aria-label="تحديث البيانات">
+                <span class="refresh-icon">↻</span>
+                <span class="refresh-label" data-i18n="refresh">تحديث</span>
+              </button>
+            </div>
+          </div>
+          <iframe class="stream-player" src="https://player.kick.com/nabaten" title="Kick Live Stream - NABATEN" allowfullscreen="true" loading="lazy"></iframe>
+        </section>
+
+        <section class="clips-section">
+          <h2 data-i18n="topClips">أشهر 3 مقاطع على Kick</h2>
+          <div class="clips-grid" id="clipsGrid">
+            <div class="clip-card"><div class="clip-thumb-wrap"><div class="clip-thumb" data-i18n="loadingClips">جاري تحميل المقاطع...</div></div></div>
+          </div>
+        </section>
+
+        <section class="categories-section">
+          <h2 data-i18n="recentCategories">الفئات المثبتة مؤخراً</h2>
+          <div class="categories-grid">
+            <a class="category-card" href="https://kick.com/category/rob-run" target="_blank" rel="noopener"><strong>Rob Run</strong><span>🎮</span></a>
+            <a class="category-card" href="https://kick.com/category/grand-theft-auto-v" target="_blank" rel="noopener"><strong>GTA 5</strong><span>🎮</span></a>
+            <a class="category-card" href="https://kick.com/category/pubg-mobile" target="_blank" rel="noopener"><strong>PUBG</strong><span>🎮</span></a>
+            <a class="category-card" href="https://kick.com/category/league-of-legends" target="_blank" rel="noopener"><strong>League of Legends</strong><span>🎮</span></a>
+          </div>
+        </section>
+
+        <section class="vods-section" aria-label="البثوث السابقة">
+          <h2 data-i18n="pastBroadcasts">البثوث السابقة</h2>
+          <div class="vods-grid" id="vodsGrid">
+            <div class="vod-card"><div class="vod-thumb-wrap"><div class="vod-thumb" data-i18n="loadingVods">جاري تحميل البثوث السابقة...</div></div></div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="chat-sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div><strong data-i18n="chatTitle">الدردشة المباشرة (Kick)</strong><div class="badge">kick.com/nabaten</div></div>
+          <a class="chat-open-link" href="https://kick.com/nabaten" target="_blank" rel="noopener" data-i18n="openExternal">فتح خارجياً ↗</a>
+        </div>
+        <iframe class="chat-frame" src="https://kick.com/popout/nabaten/chat" title="Kick Live Chat - NABATEN" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </aside>
+    </div>
+
+    <footer class="bottom-ad" aria-label="إعلان اللعبة">
+      <img class="bottom-ad-img" src="" alt="Yassin Gaming Platform" loading="lazy" data-ad-img />
+      <div class="bottom-ad-content">
+        <div class="bottom-ad-title" data-i18n="adTitle">عالم ألعابك في مكان واحد، وتحديات جديدة مستمرة. دي مش مجرد لعبة، دي منصة متجددة بتجمع ألعابك المفضلة مع إضافات بتتجدد دايماً. العب، نافس، وجرّب كل جديد. مستني إيه؟ ابدأ الآن.</div>
+        <a class="bottom-ad-btn" href="https://yassen-gaming-platform.vercel.app/" target="_blank" rel="noopener" data-i18n="adStartNow">ابدأ الآن</a>
+      </div>
+    </footer>
+  </div>
+
+  <section class="yt-page" id="youtubePage" aria-label="صفحة يوتيوب المستقلة">
+    <div class="yt-topbar">
+      <button class="control-btn" id="ytBackBtn" type="button" data-i18n="ytBackBtn">← رجوع للصفحة الرئيسية</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="control-btn" id="ytLangBtn" type="button">🌐 <span class="lang-sync">English</span></button>
+        <button class="control-btn" id="ytThemeBtn" type="button"><span class="theme-icon-sync">☀️</span> <span class="theme-label-sync">الوضع النهاري</span></button>
+      </div>
+    </div>
+
+    <div class="yt-channel-card">
+      <div class="yt-channel-info">
+        <img class="avatar" src="1797729778905.jpeg" alt="NABATEN" />
+        <div>
+          <div class="yt-channel-name">NABATEN (@nabaten_)</div>
+          <p class="yt-channel-desc" data-i18n="ytChannelDesc">قناة NABATEN الرسمية على يوتيوب — مقاطع ولقطات ألعاب مثل Rob Run و GTA 5 و Roleplay و League of Legends.</p>
+        </div>
+      </div>
+      <a class="yt-enter-link" href="https://youtube.com/@nabaten_?si=dNmMYl5fQiEQLFku" target="_blank" rel="noopener" data-i18n="ytEnterBtn">دخول إلى صفحة اليوتيوب ↗</a>
+    </div>
+
+    <section class="clips-section">
+      <h2 data-i18n="ytVideosTitle">فيديوهات القناة على يوتيوب</h2>
+      <div class="yt-videos-grid" id="ytVideosGrid"></div>
+    </section>
+
+    <footer class="bottom-ad" aria-label="إعلان اللعبة">
+      <img class="bottom-ad-img" src="" alt="Yassin Gaming Platform" loading="lazy" data-ad-img />
+      <div class="bottom-ad-content">
+        <div class="bottom-ad-title" data-i18n="adTitle">عالم ألعابك في مكان واحد، وتحديات جديدة مستمرة. دي مش مجرد لعبة، دي منصة متجددة بتجمع ألعابك المفضلة مع إضافات بتتجدد دايماً. العب، نافس، وجرّب كل جديد. مستني إيه؟ ابدأ الآن.</div>
+        <a class="bottom-ad-btn" href="https://yassen-gaming-platform.vercel.app/" target="_blank" rel="noopener" data-i18n="adStartNow">ابدأ الآن</a>
+      </div>
+    </footer>
+  </section>
+
+  <script>
+    const KICK_CHANNEL = "nabaten";
+    const YOUTUBE_CHANNEL_URL = "https://youtube.com/@nabaten_?si=dNmMYl5fQiEQLFku";
+    const LANG_STORAGE_KEY = "nabaten_lang";
+    const THEME_STORAGE_KEY = "nabaten_theme";
+    const AUTH_KEY = "nabaten_admin_auth";
+
+    const VALID_ADMINS = [
+      { user: "NABATEN", pass: "NABATEN2026" },
+      { user: "ALI", pass: "ALI2009ALI" }
+    ];
+
+    const YOUTUBE_VIDEOS = [];
+    const AD_IMAGE_BASE64 = "";
+    const AD_IMAGE_MIME = "image/png";
+    const AD_IMAGE_SRC = AD_IMAGE_BASE64 ? `data:${AD_IMAGE_MIME};base64,${AD_IMAGE_BASE64}` : "1000082151.png";
+
+    document.querySelectorAll("[data-ad-img]").forEach((img) => { img.src = AD_IMAGE_SRC; });
+
+    const I18N = {
+      ar: {
+        pageTitle: "NABATEN | الصفحة الرسمية",
+        bio: "ستريمر ألعاب مثل Rob Run و GTA 5 و Roleplay و League of Legends",
+        followNote: "ما تنساش تعمل فولو يا حبي",
+        followNoteHero: "❤️ ما تنساش تعمل فولو يا حبي",
+        enterBtn: "اضغط للدخول",
+        loginBtn: "تسجيل الدخول",
+        backToAdminBtn: "الرجوع لصفحة الأدمن",
+        loginTitle: "تسجيل الدخول",
+        loginSubtitle: "أدخل اسم المستخدم وكلمة المرور للانتقال إلى لوحة التحكم",
+        usernameLabel: "اسم المستخدم",
+        passwordLabel: "كلمة المرور",
+        loginError: "اسم المستخدم أو كلمة المرور غير صحيحة",
+        loginSubmit: "دخول",
+        langToggle: "English",
+        darkMode: "الوضع الداكن",
+        lightMode: "الوضع النهاري",
+        soon: "قريباً",
+        ytHubBadge: "دخول إلى صفحة اليوتيوب والفيديوهات",
+        ytBackBtn: "← رجوع للصفحة الرئيسية",
+        ytChannelDesc: "قناة NABATEN الرسمية على يوتيوب — مقاطع ولقطات ألعاب مثل Rob Run و GTA 5 و Roleplay و League of Legends.",
+        ytEnterBtn: "دخول إلى صفحة اليوتيوب ↗",
+        ytVideosTitle: "فيديوهات القناة على يوتيوب",
+        ytChannelCardTitle: "قناة @nabaten_ على يوتيوب",
+        ytChannelCardDesc: "اضغط لفتح القناة ومشاهدة الفيديوهات المنشورة على يوتيوب",
+        liveTitle: "البث المباشر على Kick",
+        checking: "جاري التحقق...",
+        live: "مباشر",
+        offline: "غير مباشر",
+        refresh: "تحديث",
+        refreshing: "جاري التحديث...",
+        topClips: "أشهر 3 مقاطع على Kick",
+        loadingClips: "جاري تحميل المقاطع...",
+        clipFallbackTitle: "كل مقاطع @nabaten",
+        clipFallbackThumb: "مشاهدة أشهر المقاطع على Kick ↗",
+        clipFallbackBadge: "اضغط للانتقال مباشرة إلى Kick",
+        clipDefaultTitle: "مقطع مميز",
+        clipWatch: "مشاهدة المقطع على Kick",
+        recentCategories: "الفئات المثبتة مؤخراً",
+        pastBroadcasts: "البثوث السابقة",
+        loadingVods: "جاري تحميل البثوث السابقة...",
+        vodDefaultTitle: "بث سابق",
+        vodWatch: "مشاهدة البث على Kick",
+        vodFallbackTitle: "أرشيف بثوث @nabaten",
+        vodFallbackThumb: "مشاهدة البثوث السابقة على Kick ↗",
+        vodFallbackBadge: "اضغط لفتح القناة ومراجعة التسجيلات",
+        chatTitle: "الدردشة المباشرة (Kick)",
+        openExternal: "فتح خارجياً ↗",
+        adTitle: "عالم ألعابك في مكان واحد، وتحديات جديدة مستمرة. دي مش مجرد لعبة، دي منصة متجددة بتجمع ألعابك المفضلة مع إضافات بتتجدد دايماً. العب، نافس، وجرّب كل جديد. مستني إيه؟ ابدأ الآن.",
+        adStartNow: "ابدأ الآن",
+        dateLocale: "ar-EG"
+      },
+      en: {
+        pageTitle: "NABATEN | Official Page",
+        bio: "Gaming streamer playing Rob Run, GTA 5, Roleplay, and League of Legends",
+        followNote: "Don't forget to follow!",
+        followNoteHero: "❤️ Don't forget to follow!",
+        enterBtn: "Enter",
+        loginBtn: "Login",
+        backToAdminBtn: "Back to Admin Page",
+        loginTitle: "Admin Login",
+        loginSubtitle: "Enter your username and password to open the admin panel",
+        usernameLabel: "Username",
+        passwordLabel: "Password",
+        loginError: "Invalid username or password",
+        loginSubmit: "Sign In",
+        langToggle: "العربية",
+        darkMode: "Dark Mode",
+        lightMode: "Light Mode",
+        soon: "Soon",
+        ytHubBadge: "Open YouTube page & videos",
+        ytBackBtn: "← Back to Main Page",
+        ytChannelDesc: "Official NABATEN YouTube channel — gaming clips and videos for Rob Run, GTA 5, Roleplay, and League of Legends.",
+        ytEnterBtn: "Enter YouTube Page ↗",
+        ytVideosTitle: "YouTube Channel Videos",
+        ytChannelCardTitle: "@nabaten_ on YouTube",
+        ytChannelCardDesc: "Click to open the channel and browse uploaded YouTube videos",
+        liveTitle: "Live Stream on Kick",
+        checking: "Checking...",
+        live: "Live",
+        offline: "Offline",
+        refresh: "Refresh",
+        refreshing: "Refreshing...",
+        topClips: "Top 3 Kick Clips",
+        loadingClips: "Loading clips...",
+        clipFallbackTitle: "All @nabaten clips",
+        clipFallbackThumb: "View top clips on Kick ↗",
+        clipFallbackBadge: "Click to open Kick directly",
+        clipDefaultTitle: "Featured Clip",
+        clipWatch: "Watch clip on Kick",
+        recentCategories: "Recently Played Categories",
+        pastBroadcasts: "Past Broadcasts",
+        loadingVods: "Loading past broadcasts...",
+        vodDefaultTitle: "Past Broadcast",
+        vodWatch: "Watch VOD on Kick",
+        vodFallbackTitle: "@nabaten Broadcast Archive",
+        vodFallbackThumb: "View past broadcasts on Kick ↗",
+        vodFallbackBadge: "Click to open channel and recordings",
+        chatTitle: "Live Chat (Kick)",
+        openExternal: "Popout ↗",
+        adTitle: "Your gaming world in one place with ongoing challenges. More than just a game—a living platform with fresh updates. Play, compete, and start now.",
+        adStartNow: "Start Now",
+        dateLocale: "en-US"
+      }
+    };
+
+    const intro = document.getElementById("intro");
+    const enterBtn = document.getElementById("enterBtn");
+    const mainPage = document.getElementById("mainPage");
+    const youtubePage = document.getElementById("youtubePage");
+    const youtubeHubBtn = document.getElementById("youtubeHubBtn");
+    const ytBackBtn = document.getElementById("ytBackBtn");
+    const ytVideosGrid = document.getElementById("ytVideosGrid");
+    const langBtn = document.getElementById("langBtn");
+    const ytLangBtn = document.getElementById("ytLangBtn");
+    const langLabel = document.getElementById("langLabel");
+    const themeBtn = document.getElementById("themeBtn");
+    const ytThemeBtn = document.getElementById("ytThemeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const clipsGrid = document.getElementById("clipsGrid");
+    const vodsGrid = document.getElementById("vodsGrid");
+    const streamStatus = document.getElementById("streamStatus");
+    const liveDot = document.getElementById("liveDot");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const refreshLabel = refreshBtn.querySelector(".refresh-label");
+
+    const loginOpenBtn = document.getElementById("loginOpenBtn");
+    const loginBtnIcon = document.getElementById("loginBtnIcon");
+    const loginBtnLabel = document.getElementById("loginBtnLabel");
+    const loginModalBackdrop = document.getElementById("loginModalBackdrop");
+    const loginModalClose = document.getElementById("loginModalClose");
+    const userLoginForm = document.getElementById("userLoginForm");
+    const loginUsername = document.getElementById("loginUsername");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginErrorMsg = document.getElementById("loginErrorMsg");
+
+    let currentLang = "ar", currentTheme = "dark", lastIsLive = null, cachedClips = null, cachedVods = null;
+
+    function isLoggedIn() {
+      return Boolean(localStorage.getItem(AUTH_KEY));
+    }
+
+    function updateAuthButton() {
+      if (isLoggedIn()) {
+        loginBtnIcon.textContent = "🛠️";
+        loginBtnLabel.textContent = t("backToAdminBtn");
+        loginOpenBtn.setAttribute("aria-label", t("backToAdminBtn"));
+      } else {
+        loginBtnIcon.textContent = "🔐";
+        loginBtnLabel.textContent = t("loginBtn");
+        loginOpenBtn.setAttribute("aria-label", t("loginBtn"));
+      }
+    }
+
+    function openLoginModal() {
+      loginErrorMsg.style.display = "none";
+      loginUsername.value = "";
+      loginPassword.value = "";
+      loginModalBackdrop.classList.add("active");
+      setTimeout(() => loginUsername.focus(), 50);
+    }
+
+    function closeLoginModal() {
+      loginModalBackdrop.classList.remove("active");
+    }
+
+    loginOpenBtn.addEventListener("click", () => {
+      if (isLoggedIn()) {
+        window.location.href = "admin.html";
+      } else {
+        openLoginModal();
+      }
+    });
+
+    loginModalClose.addEventListener("click", closeLoginModal);
+    loginModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === loginModalBackdrop) closeLoginModal();
+    });
+
+    userLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      loginErrorMsg.style.display = "none";
+      const enteredUser = loginUsername.value.trim();
+      const enteredPass = loginPassword.value.trim();
+      const isValid = VALID_ADMINS.some((admin) => admin.user === enteredUser && admin.pass === enteredPass);
+      if (isValid) {
+        localStorage.setItem(AUTH_KEY, enteredUser);
+        window.location.href = "admin.html";
+      } else {
+        loginErrorMsg.style.display = "block";
+      }
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === AUTH_KEY) updateAuthButton();
+    });
+
+    function getInitialLang() {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "ar" || saved === "en") return saved;
+      return (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "ar";
+    }
+
+    function getInitialTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key; }
+
+    function syncControls() {
+      const nextThemeIcon = currentTheme === "light" ? "🌙" : "☀️";
+      const nextThemeLabel = currentTheme === "light" ? t("darkMode") : t("lightMode");
+      langLabel.textContent = t("langToggle");
+      themeIcon.textContent = nextThemeIcon;
+      themeLabel.textContent = nextThemeLabel;
+      document.querySelectorAll(".lang-sync").forEach((el) => { el.textContent = t("langToggle"); });
+      document.querySelectorAll(".theme-icon-sync").forEach((el) => { el.textContent = nextThemeIcon; });
+      document.querySelectorAll(".theme-label-sync").forEach((el) => { el.textContent = nextThemeLabel; });
+      updateAuthButton();
+    }
+
+    function applyTheme(theme, save = true) {
+      currentTheme = theme === "light" ? "light" : "dark";
+      document.body.classList.toggle("light-theme", currentTheme === "light");
+      syncControls();
+      if (save) localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+    }
+
+    function renderYouTubeVideos() {
+      if (!YOUTUBE_VIDEOS.length) {
+        ytVideosGrid.innerHTML = `<a class="yt-video-card" href="${YOUTUBE_CHANNEL_URL}" target="_blank" rel="noopener"><div class="vod-thumb-wrap"><div class="vod-thumb">▶ YouTube</div></div><div class="vod-title">${t("ytChannelCardTitle")}</div><div class="badge">${t("ytChannelCardDesc")}</div></a>`;
+        return;
+      }
+      ytVideosGrid.innerHTML = YOUTUBE_VIDEOS.map((vid) => {
+        const title = currentLang === "en" ? (vid.titleEn || vid.titleAr) : (vid.titleAr || vid.titleEn);
+        return `<div class="yt-video-card"><iframe class="yt-video-frame" src="https://www.youtube.com/embed/${encodeURIComponent(vid.id)}" title="${title || "YouTube Video"}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe><div class="vod-title">${title || "YouTube Video"}</div></div>`;
+      }).join("");
+    }
+
+    function renderStreamStatusText() {
+      if (lastIsLive === true) { streamStatus.textContent = t("live"); liveDot.className = "live-dot live"; }
+      else if (lastIsLive === false) { streamStatus.textContent = t("offline"); liveDot.className = "live-dot offline"; }
+      else { streamStatus.textContent = t("checking"); liveDot.className = "live-dot offline"; }
+    }
+
+    function renderClipsGrid() {
+      if (!cachedClips || !cachedClips.length) {
+        clipsGrid.innerHTML = `<a class="clip-card" href="https://kick.com/${KICK_CHANNEL}/clips" target="_blank" rel="noopener"><div class="clip-thumb-wrap"><div class="clip-thumb">${t("clipFallbackThumb")}</div></div><div class="clip-title">${t("clipFallbackTitle")}</div><div class="badge">${t("clipFallbackBadge")}</div></a>`;
+        return;
+      }
+      clipsGrid.innerHTML = cachedClips.map((clip) => {
+        const title = clip.title || t("clipDefaultTitle");
+        const thumb = clip.thumbnail_url || "";
+        const views = clip.views ?? 0;
+        const url = `https://kick.com/${KICK_CHANNEL}?clip=${encodeURIComponent(clip.id)}`;
+        return `<a class="clip-card" href="${url}" target="_blank" rel="noopener"><div class="clip-thumb-wrap">${thumb ? `<img class="clip-thumb" src="${thumb}" alt="${title}" loading="lazy" />` : `<div class="clip-thumb">Kick Clip</div>`}<span class="clip-views-badge">👁 ${views}</span></div><div class="clip-title">${title}</div><div class="badge">${t("clipWatch")}</div></a>`;
+      }).join("");
+    }
+
+    function renderVodsGrid() {
+      if (!cachedVods || !cachedVods.length) {
+        vodsGrid.innerHTML = `<a class="vod-card" href="https://kick.com/${KICK_CHANNEL}" target="_blank" rel="noopener"><div class="vod-thumb-wrap"><div class="vod-thumb">${t("vodFallbackThumb")}</div></div><div class="vod-title">${t("vodFallbackTitle")}</div><div class="badge">${t("vodFallbackBadge")}</div></a>`;
+        return;
+      }
+      vodsGrid.innerHTML = cachedVods.map((vod) => {
+        const title = vod.session_title || vod.title || t("vodDefaultTitle");
+        const thumb = vod.thumbnail?.src || vod.thumbnail_url || "";
+        const created = vod.created_at ? new Date(vod.created_at).toLocaleDateString(t("dateLocale")) : "";
+        const videoId = vod.id || vod.uuid || "";
+        const url = videoId ? `https://kick.com/${KICK_CHANNEL}/videos/${encodeURIComponent(videoId)}` : `https://kick.com/${KICK_CHANNEL}`;
+        return `<a class="vod-card" href="${url}" target="_blank" rel="noopener"><div class="vod-thumb-wrap">${thumb ? `<img class="vod-thumb" src="${thumb}" alt="${title}" loading="lazy" />` : `<div class="vod-thumb">Kick VOD</div>`}</div><div class="vod-title">${title}</div><div class="badge">${created || t("vodWatch")}</div></a>`;
+      }).join("");
+    }
+
+    function applyLanguage(lang, save = true) {
+      currentLang = lang === "en" ? "en" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
+      document.title = t("pageTitle");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      refreshLabel.textContent = refreshBtn.disabled ? t("refreshing") : t("refresh");
+      syncControls();
+      renderStreamStatusText();
+      renderYouTubeVideos();
+      if (cachedClips !== null) renderClipsGrid();
+      if (cachedVods !== null) renderVodsGrid();
+      if (save) localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    }
+
+    function openYouTubePage() { mainPage.classList.add("hidden"); youtubePage.classList.add("active"); renderYouTubeVideos(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function openMainPage() { youtubePage.classList.remove("active"); mainPage.classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    enterBtn.addEventListener("click", () => intro.classList.add("hidden"));
+    youtubeHubBtn.addEventListener("click", openYouTubePage);
+    ytBackBtn.addEventListener("click", openMainPage);
+
+    const toggleLang = () => applyLanguage(currentLang === "ar" ? "en" : "ar");
+    const toggleTheme = () => applyTheme(currentTheme === "dark" ? "light" : "dark");
+
+    langBtn.addEventListener("click", toggleLang);
+    ytLangBtn.addEventListener("click", toggleLang);
+    themeBtn.addEventListener("click", toggleTheme);
+    ytThemeBtn.addEventListener("click", toggleTheme);
+
+    async function checkStreamStatus() {
+      try {
+        const res = await fetch(`https://kick.com/api/v2/channels/${KICK_CHANNEL}`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        lastIsLive = Boolean(data?.livestream?.is_live ?? data?.data?.is_live ?? data?.is_live);
+      } catch (e) { lastIsLive = false; }
+      renderStreamStatusText();
+    }
+
+    async function loadTopKickClips() {
+      try {
+        const res = await fetch(`https://kick.com/api/v2/channels/${KICK_CHANNEL}/clips?sort=view&time=all`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const clips = (data.clips || data || []).slice(0, 3);
+        cachedClips = clips.length ? clips : null;
+      } catch (e) { cachedClips = null; }
+      renderClipsGrid();
+    }
+
+    async function loadPastBroadcasts() {
+      try {
+        const res = await fetch(`https://kick.com/api/v2/channels/${KICK_CHANNEL}/videos`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const videos = (Array.isArray(data) ? data : (data.videos || data.data || [])).slice(0, 6);
+        cachedVods = videos.length ? videos : null;
+      } catch (e) { cachedVods = null; }
+      renderVodsGrid();
+    }
+
+    async function refreshAllData(showLoadingState = false) {
+      if (refreshBtn.disabled) return;
+      refreshBtn.disabled = true;
+      refreshBtn.classList.add("spinning");
+      refreshLabel.textContent = t("refreshing");
+      if (showLoadingState) {
+        lastIsLive = null;
+        renderStreamStatusText();
+        clipsGrid.innerHTML = `<div class="clip-card"><div class="clip-thumb-wrap"><div class="clip-thumb">${t("loadingClips")}</div></div></div>`;
+        vodsGrid.innerHTML = `<div class="vod-card"><div class="vod-thumb-wrap"><div class="vod-thumb">${t("loadingVods")}</div></div></div>`;
+      }
+      try { await Promise.all([checkStreamStatus(), loadTopKickClips(), loadPastBroadcasts()]); }
+      finally { refreshBtn.classList.remove("spinning"); refreshLabel.textContent = t("refresh"); refreshBtn.disabled = false; }
+    }
+
+    window.setSocialLink = function(platform, url) {
+      const card = document.querySelector(`[data-platform="${platform}"]`);
+      if (!card || !url) return;
+      card.href = url; card.target = "_blank"; card.rel = "noopener";
+      card.classList.remove("empty"); card.removeAttribute("aria-disabled");
+      card.querySelector(".badge").textContent = url.replace(/^https?:\/\//, "");
+      card.lastElementChild.textContent = "↗";
+    };
+
+    currentTheme = getInitialTheme();
+    applyLanguage(getInitialLang(), false);
+    refreshBtn.addEventListener("click", () => refreshAllData(true));
+    refreshAllData(false);
+    setInterval(checkStreamStatus, 60000);
+  </script>
+</body>
+</html>
